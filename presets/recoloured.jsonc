@@ -1,0 +1,181 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "padding": {
+      "top": 1,
+      "left": 1,
+      "right": 3
+    }
+  },
+  "general": {
+    "thread": true
+  },
+  "display": {
+    "separator": " ",
+    "color": {
+      "keys": "38;2;137;180;250",
+      "title": "38;2;203;166;247",
+      "separator": "38;2;108;112;134"
+    },
+    "key": {
+      "width": 13
+    },
+    "bar": {
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "border": {
+        "left": "",
+        "right": ""
+      },
+      "width": 10
+    },
+    "percent": {
+      "type": 3,
+      "color": {
+        "green": "38;2;166;227;161",
+        "yellow": "38;2;249;226;175",
+        "red": "38;2;243;139;168"
+      }
+    }
+  },
+  "modules": [
+    {
+      "type": "title",
+      "color": {
+        "user": "38;2;137;180;250",
+        "at": "38;2;108;112;134",
+        "host": "38;2;245;194;231"
+      }
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;108;112;134m╭─\u001b[0m \u001b[1;38;2;137;180;250mSystem\u001b[0m"
+    },
+    {
+      "type": "os",
+      "key": "│ ◈ OS",
+      "keyColor": "38;2;137;180;250",
+      "format": "{name} {version} {arch}"
+    },
+    {
+      "type": "kernel",
+      "key": "│ ⚙ Kernel",
+      "keyColor": "38;2;137;180;250",
+      "format": "{sysname} {release}"
+    },
+    {
+      "type": "uptime",
+      "key": "│ ▸ Uptime",
+      "keyColor": "38;2;137;180;250"
+    },
+    {
+      "type": "packages",
+      "key": "│ ▣ Pkgs",
+      "keyColor": "38;2;137;180;250"
+    },
+    {
+      "type": "shell",
+      "key": "│ ⌘ Shell",
+      "keyColor": "38;2;137;180;250",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;108;112;134m├─\u001b[0m \u001b[1;38;2;116;199;236mDesktop\u001b[0m"
+    },
+    {
+      "type": "de",
+      "key": "│ ◆ DE",
+      "keyColor": "38;2;116;199;236",
+      "format": "{pretty-name} {version}"
+    },
+    {
+      "type": "wm",
+      "key": "│ ◧ WM",
+      "keyColor": "38;2;116;199;236",
+      "format": "{pretty-name} ({protocol-name})"
+    },
+    {
+      "type": "display",
+      "key": "│ ▤ Display",
+      "keyColor": "38;2;116;199;236",
+      "format": "{width}x{height} @ {refresh-rate} Hz ({inch}\", {name})"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;108;112;134m├─\u001b[0m \u001b[1;38;2;148;226;213mHardware\u001b[0m"
+    },
+    {
+      "type": "cpu",
+      "key": "│ ◉ CPU",
+      "keyColor": "38;2;148;226;213",
+      "temp": true,
+      "format": "{name} ({cores-physical}C/{cores-logical}T) @ {freq-max}{?temperature} · {temperature}{?}"
+    },
+    {
+      "type": "gpu",
+      "key": "│ ◈ GPU",
+      "keyColor": "38;2;148;226;213",
+      "driverSpecific": true,
+      "temp": true,
+      "format": "{name}{?core-count} ({core-count} CU){?}{?frequency} @ {frequency}{?}{?temperature} · {temperature}{?}"
+    },
+    {
+      "type": "memory",
+      "key": "│ ▤ Memory",
+      "keyColor": "38;2;148;226;213",
+      "format": "{percentage-bar} {used} / {total} ({percentage})"
+    },
+    {
+      "type": "swap",
+      "key": "│ ▤ Swap",
+      "keyColor": "38;2;148;226;213",
+      "format": "{percentage-bar} {used} / {total} ({percentage})"
+    },
+    {
+      "type": "disk",
+      "key": "│ ▣ Disk /",
+      "keyColor": "38;2;148;226;213",
+      "folders": "/",
+      "format": "{size-percentage-bar} {size-used} / {size-total} ({size-percentage}) [{filesystem}]"
+    },
+    {
+      "type": "battery",
+      "key": "│ ▸ Battery",
+      "keyColor": "38;2;148;226;213"
+    },
+    {
+      "type": "custom",
+      "format": "\u001b[38;2;108;112;134m├─\u001b[0m \u001b[1;38;2;203;166;247mNetwork & Load\u001b[0m"
+    },
+    {
+      "type": "localip",
+      "key": "│ ● IP",
+      "keyColor": "38;2;203;166;247",
+      "showIpv4": true,
+      "showIpv6": false,
+      "format": "{ipv4} ({ifname})"
+    },
+    {
+      "type": "wifi",
+      "key": "│ ▸ Wi-Fi",
+      "keyColor": "38;2;203;166;247",
+      "format": "{ssid} · {protocol}{?band} · {band}GHz{?} ({signal-quality})"
+    },
+    {
+      "type": "loadavg",
+      "key": "│ ▸ Load",
+      "keyColor": "38;2;203;166;247",
+      "format": "{loadavg1} / {loadavg2} / {loadavg3}"
+    },
+    {
+      "type": "colors",
+      "key": "╰─ Palette",
+      "keyColor": "38;2;108;112;134",
+      "symbol": "circle",
+      "paddingLeft": 0
+    }
+  ]
+}

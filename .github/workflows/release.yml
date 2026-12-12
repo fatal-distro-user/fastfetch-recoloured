@@ -1,0 +1,93 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build Linux (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-22.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential cmake ninja-build pkg-config python3 \
+            libpci-dev libvulkan-dev libwayland-dev libxrandr-dev \
+            libxcb-randr0-dev libdrm-dev libdbus-1-dev libdconf-dev \
+            libsqlite3-dev libchafa-dev zlib1g-dev libpulse-dev \
+            libddcutil-dev libelf-dev
+
+      - name: Build packages (.deb & .tar.gz)
+        run: ./scripts/build-packages.sh
+
+      - name: Smoke test binary
+        run: |
+          ./build/fastfetch --version
+          ./build/fastfetch --list-logos | grep -cE '^[0-9]+\)'
+          ./build/fastfetch -c presets/recoloured.jsonc -l arch --pipe true
+          ./build/fastfetch -c presets/recoloured.jsonc -l ubuntu --pipe true | head -n 22
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ matrix.arch }}
+          path: dist/*
+
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v')
+
+    steps:
+      - name: Download all build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Combine SHA256SUMS
+        run: |
+          cd release-assets
+          cat SHA256SUMS-* > SHA256SUMS
+          rm -f SHA256SUMS-*
+          ls -la
+          cat SHA256SUMS
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release create "$TAG" release-assets/* \
+            --title "Fastfetch Recoloured ${TAG}" \
+            --notes "## Fastfetch Recoloured ${TAG}
+
+          - **All 509 built-in OS/distro logos upgraded to 24-bit truecolor art** (including 33 hand-crafted 32×32 geometric hero emblems)
+          - **Fast sub-15ms grouped dashboard** compiled in as the default zero-config layout (\`presets/recoloured.jsonc\`)
+          - **KDE Plasma 6.6+ Wayland compatibility fix**
+          - Built with full optional library support (DRM/AMDGPU, Vulkan, Wayland, X11, Chafa, DBus, PulseAudio, SQLite)
+
+          ### Quick Install
+          \`\`\`bash
+          curl -fsSL https://raw.githubusercontent.com/fatal-distro-user/fastfetch-recoloured/main/install.sh | bash
+          \`\`\`"

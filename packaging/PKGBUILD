@@ -1,0 +1,29 @@
+# Maintainer: fatal-distro-user <212594498+fatal-distro-user@users.noreply.github.com>
+pkgname=fastfetch-recoloured
+pkgver=2.57.1
+pkgrel=1
+pkgdesc="Fastfetch with all 509 built-in logos upgraded to 24-bit truecolor art and a fast high-density default dashboard"
+arch=('x86_64' 'aarch64')
+url="https://github.com/fatal-distro-user/fastfetch-recoloured"
+license=('MIT')
+depends=('glibc')
+makedepends=('cmake' 'ninja' 'python' 'git' 'libpciaccess' 'vulkan-headers' 'wayland' 'libxrandr' 'libxcb' 'libdrm' 'dbus' 'dconf' 'sqlite' 'chafa' 'zlib' 'libpulse' 'ddcutil' 'libelf')
+provides=('fastfetch')
+conflicts=('fastfetch')
+source=("git+${url}.git#branch=main")
+sha256sums=('SKIP')
+
+build() {
+  cd "${srcdir}/${pkgname}"
+  cmake -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_FLASHFETCH=OFF \
+    -DINSTALL_LICENSE=ON
+  cmake --build build --target fastfetch
+}
+
+package() {
+  cd "${srcdir}/${pkgname}"
+  DESTDIR="${pkgdir}" cmake --install build
+}
